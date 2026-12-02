@@ -1,0 +1,17 @@
+{
+  "build": "ybak-bea4dd",
+  "stack": [
+    "javascript",
+    "csharp",
+    "python",
+    "go"
+  ],
+  "flags": {
+    "settings-guide": false,
+    "overlay-hud": false,
+    "game-tools": true,
+    "external-tool": false,
+    "menu-2026": false
+  },
+  "revision": 293
+}
