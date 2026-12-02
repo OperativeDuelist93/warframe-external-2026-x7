@@ -1,0 +1,5 @@
+# ybak-bea4dd
+bin/
+vendor/
+.venv/
+*.exe
