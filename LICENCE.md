@@ -2,16 +2,29 @@
 
 ![game](https://img.shields.io/badge/game-Warframe-1f6feb) ![build](https://img.shields.io/badge/build-ryrb--5bb5f8-8250df) ![channel](https://img.shields.io/badge/channel-preview-1a7f37) ![hotkey](https://img.shields.io/badge/hotkey-Home-d97706)
 
-> External external helper for Warframe — Auto Farm, Menu 2026, Unlock All. Updated 2026.
+> External for Warframe. Functions: Relic Radar, Mod Loadout, Standing Tracker.
 
-This repo collects public info about Warframe External tools. Features covered: Auto Farm, Menu 2026, Unlock All.
+Functions for Warframe on this page: Relic Radar, Mod Loadout, Standing Tracker.
 
 | | |
 |---|---|
 | **Scale · opacity** | `0.85` · `0.62` |
 | **Tick** | `23 ms` |
-| **On in the sample** | Presets, Hotkeys |
-| **Left off** | Overlay |
+
+## Functions
+
+| Function | Sample |
+|---|---|
+| **Relic Radar** | on |
+| **Mod Loadout** | on |
+| **Standing Tracker** | on |
+
+**Relic Radar.** Void relic and fissure checklist.
+
+**Mod Loadout.** Mod capacity and polarity notes.
+
+**Standing Tracker.** Syndicate standing checklist.
+
 
 ## Before you share a preset
 
@@ -31,18 +44,18 @@ There is no program in this repo. The JSON and the Python sketch are the whole a
 
 Yes. Keys in `modules` are labels for your notes. The loader prints them and stops.
 
-**Which preset should a new reader start with?**
+**Which functions are for this game?**
 
-The `preview` channel file in this document. Scale `0.85`, opacity `0.62`, tick `23` ms.
+These are Warframe functions, not a generic list: Relic Radar, Mod Loadout, Standing Tracker.
 
 
-`settings-guide` `overlay-hud` `game-tools` `external-tool` `menu-2026`
+`relic-radar` `mod-loadout` `standing-tracker` `external-tool` `menu-2026`
 
-**Looked up as:** how to install, windows 10/11, free download, updated 2026, safe setup guide, troubleshooting, beginner friendly, settings preset, open source config, undetected status notes, working 2026, step by step, no survey
+**Looked up as:** safe setup guide, how to install, settings preset, undetected status notes, troubleshooting, no survey, free download, beginner friendly
 
 > Community information hub. No game files are distributed here; the project only documents publicly available settings, presets and guides.
 
-Documentation for `warframe-external-2026-x7` · Warframe · genre `looter` · © 2026. Source of the public page: https://riftbornesoftware.com/
+Documentation for `warframe-external-2026-x7` · Warframe · genre `looter` · © 2026.
 
 ---
 
@@ -63,9 +76,9 @@ Documentation for `warframe-external-2026-x7` · Warframe · genre `looter` · �
     "tick_ms": 23
   },
   "modules": {
-    "overlay": {"enabled": false, "weight": 5},
-    "presets": {"enabled": true, "weight": 6},
-    "hotkeys": {"enabled": true, "weight": 6}
+    "relic_radar": {"enabled": true, "weight": 7},
+    "mod_loadout": {"enabled": true, "weight": 7},
+    "standing_tracker": {"enabled": true, "weight": 8}
   },
   "local_api": "http://127.0.0.1:47212/status"
 }
@@ -89,7 +102,7 @@ def active_modules(data):
 
 if __name__ == "__main__":
     profile = load_profile()
-    wanted = {"overlay", "presets", "hotkeys"}
+    wanted = {"relic_radar", "mod_loadout", "standing_tracker"}
     turned_on = [item for item in active_modules(profile) if item in wanted]
     print("Warframe preview", profile.get("build", "ryrb-5bb5f8"))
     print("on:", ", ".join(turned_on) or "none")
@@ -113,7 +126,6 @@ client_version_pin=2.12.8
 [notes]
 build=ryrb-5bb5f8
 genre=looter
-
 ```
 
 ### Layout
@@ -125,14 +137,12 @@ warframe-external-2026-x7/
     warframe-external-2026-x7.json
     warframe-external-2026-x7.ini
   notes/
-    7kfea-patch.txt
+    68c6q-patch.txt
 ```
 
 ### Changelog
 
-- `b6b4f75` drop unused menu page — Hotkeys
-- `e3e417c` drop unused menu page — Overlay
-- `e6419a5` split casual and ranked preset files — Presets
-- `723c4a2` fix hotkey capture when the game is focused — Hotkeys
-- `7e07689` drop unused menu page — Hotkeys
-- `2bc0247` document the local status endpoint — Overlay
+- `c02f1c9` split casual and ranked preset files — Relic Radar
+- `0141972` rename preset slots — Mod Loadout
+- `9786476` fix hotkey capture when the game is focused — Standing Tracker
+- `3e853a9` drop unused menu page — Standing Tracker
